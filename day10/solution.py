@@ -10,6 +10,10 @@ SupportIQ lab solution — A Minimal Experiment Run Store
 from copy import deepcopy
 
 
+SupportIQ lab solution — A Minimal Experiment Run Store
+
+from copy import deepcopy
+
 def record_run(store, params, metrics) -> int:
     """Append a run and return its new ID."""
     run_id = len(store) + 1
