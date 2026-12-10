@@ -5,12 +5,7 @@ SAMPLE_RUNS = [
     {"run_id": 4, "params": {"C": 5.0}, "metrics": {"loss": 0.22}},
 ]
 
-SupportIQ lab solution — A Minimal Experiment Run Store
-
-from copy import deepcopy
-
-
-SupportIQ lab solution — A Minimal Experiment Run Store
+# SupportIQ lab solution — A Minimal Experiment Run Store
 
 from copy import deepcopy
 
@@ -31,11 +26,11 @@ def best_run(store, metric, mode="max") -> int:
         raise ValueError("mode must be 'max' or 'min'")
 
     direction = -1 if mode == "max" else 1
-    candidates = (
+    candidates = [
         (direction * run["metrics"][metric], run["run_id"])
         for run in store
         if metric in run["metrics"]
-    )
+    ]
     return min(candidates, default=(0, -1))[1]
 
 
@@ -46,7 +41,7 @@ def get_metric(store, run_id, metric) -> float | None:
             value = run["metrics"].get(metric)
             return None if value is None else round(float(value), 2)
     return None
-	
+
 store = []
 params = {"max_depth": 5}
 metrics = {"f1": 0.81, "loss": 0.246}
